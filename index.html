@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Первый навык — встреча с преподавателем: 1,5 часа за 1 000 ₽</title>
 <meta name="description" content="Онлайн-встреча 1,5 часа с преподавателем: находим сильные стороны, обсуждаем рынок труда и вместе делаем мини-проект для портфолио. Blender 3D, Inkscape, Photoshop, web-разработка, Python, Lua, C#, игры с нейросетями.">
-<style>
+<style> 
 :root{
   --navy:#0E2A47; --navy2:#123A63; --blue:#1E6BA8; --sky:#4FA3E3;
   --ice:#EAF3FB; --cream:#FFF7EF; --orange:#FF7A1F; --orange2:#E85D10;
@@ -75,8 +75,30 @@ nav a:hover{color:#fff}
 .price-float span{color:var(--mut)}
 .hero-wave{display:block;width:100%;height:90px}
 @media(max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:64px}
-  .hero-art{min-height:0;margin-top:8px}
+  .hero .wrap{
+    grid-template-columns:1fr;
+    padding-top:56px;
+    padding-bottom:64px;
+    gap:32px;
+  }
+  /* разрешаем колонкам сжиматься уже содержимого */
+  .hero .wrap > div{ min-width:0; }
+  .hero h1{ font-size:clamp(28px,7.5vw,40px); }
+  .hero h1 em{ white-space:normal; }       /* снимаем запрет переноса */
+  .hero .lead{ font-size:16px; }
+  .hero-art{ min-height:0; margin-top:8px; }
+}
+
+@media(max-width:480px){
+  .price-float{
+    width:auto;          /* вместо max-content — плашка тянется по ширине */
+    max-width:100%;
+    font-size:13px;
+    padding:10px 12px;
+  }
+  .price-float b{ font-size:18px; }
+  .glass{ max-width:290px; }
+  .hero-tags span{ font-size:13px; padding:6px 12px; }
 }
 
 /* steps */
